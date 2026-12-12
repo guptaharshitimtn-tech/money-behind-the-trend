@@ -132,6 +132,8 @@ h1 span{display:block;color:var(--ink2)}
 .reelrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap);margin-bottom:var(--gap)}
 .reel{display:flex;flex-direction:column;gap:12px;padding:12px 12px 18px}
 .reel video{width:100%;aspect-ratio:9/16;height:auto;border-radius:12px;background:#000;display:block}
+.reel .rposter{display:block;border-radius:12px;overflow:hidden;background:#000}.reel .rposter img{width:100%;aspect-ratio:9/16;height:auto;display:block}
+.reel .rposter:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .reel h3{font-weight:800;font-size:17px;letter-spacing:-.015em;line-height:1.15;margin:0;padding:0 6px}
 .reel h3 span{display:block;color:var(--ink2)}
 .reel .tag{padding:0 6px}
@@ -545,6 +547,12 @@ dialog::backdrop{background:rgba(17,17,17,.7)}
         <span class="tag">25 Nov 2026</span>
         <h3>Chips aur dip?<span>Most of us couldn't buy it.</span></h3>
         <div class="acts"><a href="https://www.instagram.com/money_behind_the_trend/" target="_blank" rel="noopener">On Instagram ↗</a><a href="https://lnkd.in/p/gcC5KrhQ" target="_blank" rel="noopener">On LinkedIn ↗</a></div>
+      </article>
+      <article class="t reel hov" id="reel-goldrate">
+        <a class="rposter" href="https://lnkd.in/p/gVjRGHfX" target="_blank" rel="noopener" aria-label="Watch the gold rate reel on LinkedIn"><img src="media/reel-goldrate.webp" alt="Reel poster: Sona sasta hua. Gold loan ka kya? Gold down about ₹12,000 per 10 g in the week to 23 Nov 2026." width="540" height="960" loading="lazy" decoding="async"></a>
+        <span class="tag">23 Nov 2026</span>
+        <h3>Gold got cheaper.<span>What about your gold loan?</span></h3>
+        <div class="acts"><a href="https://lnkd.in/p/gVjRGHfX" target="_blank" rel="noopener">On LinkedIn ↗</a></div>
       </article>
       <article class="t reel hov" id="reel-wedding">
         <video src="media/reel-wedding.mp4" poster="media/reel-wedding.webp" controls playsinline preload="none" width="540" height="960" aria-label="Reel: 3 cards. 1 date. Bill kiska?"></video>
