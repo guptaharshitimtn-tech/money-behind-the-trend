@@ -1,0 +1,629 @@
+{
+"end": 59.53,
+"segs": [
+{
+"start": 0.3,
+"end": 4.92,
+"text": "Pathaan and Jawan each made about $49 million abroad.",
+"cap": "Pathaan and Jawan each made about *$49 million* abroad.",
+"w": [
+[
+0.3,
+1.03
+],
+[
+1.03,
+1.35
+],
+[
+1.35,
+1.87
+],
+[
+1.87,
+2.29
+],
+[
+2.29,
+2.71
+],
+[
+2.71,
+3.24
+],
+[
+3.24,
+3.55
+],
+[
+3.55,
+4.29
+],
+[
+4.29,
+4.92
+]
+]
+},
+{
+"start": 5.27,
+"end": 8.81,
+"text": "King has to match that, or a Dubai company takes the hit.",
+"cap": "King has to match that, or a Dubai company takes the hit.",
+"w": [
+[
+5.27,
+5.58
+],
+[
+5.58,
+5.82
+],
+[
+5.82,
+5.98
+],
+[
+5.98,
+6.37
+],
+[
+6.37,
+6.68
+],
+[
+6.68,
+6.84
+],
+[
+6.84,
+7.0
+],
+[
+7.0,
+7.39
+],
+[
+7.39,
+7.94
+],
+[
+7.94,
+8.34
+],
+[
+8.34,
+8.57
+],
+[
+8.57,
+8.81
+]
+]
+},
+{
+"start": 9.31,
+"end": 10.61,
+"text": "King opens Thursday.",
+"cap": "King opens Thursday.",
+"w": [
+[
+9.31,
+9.61
+],
+[
+9.61,
+10.0
+],
+[
+10.0,
+10.61
+]
+]
+},
+{
+"start": 10.96,
+"end": 12.33,
+"text": "So who's holding the risk?",
+"cap": "So who's holding the risk?",
+"w": [
+[
+10.96,
+11.09
+],
+[
+11.09,
+11.42
+],
+[
+11.42,
+11.87
+],
+[
+11.87,
+12.07
+],
+[
+12.07,
+12.33
+]
+]
+},
+{
+"start": 12.83,
+"end": 13.77,
+"text": "Not Shah Rukh.",
+"cap": "Not Shah Rukh.",
+"w": [
+[
+12.83,
+13.08
+],
+[
+13.08,
+13.43
+],
+[
+13.43,
+13.77
+]
+]
+},
+{
+"start": 14.12,
+"end": 19.42,
+"text": "Reports say ₹665 crore of rights sold before release.",
+"cap": "Reports say *₹665 crore* of rights sold before release.",
+"w": [
+[
+14.12,
+14.96
+],
+[
+14.96,
+15.32
+],
+[
+15.32,
+15.81
+],
+[
+15.81,
+16.41
+],
+[
+16.41,
+16.65
+],
+[
+16.65,
+17.37
+],
+[
+17.37,
+17.85
+],
+[
+17.85,
+18.57
+],
+[
+18.57,
+19.42
+]
+]
+},
+{
+"start": 19.92,
+"end": 23.97,
+"text": "Pathaan and Jawan went abroad through Yash Raj Films, for a fee.",
+"cap": "Pathaan and Jawan went abroad through Yash Raj Films, for a fee.",
+"w": [
+[
+19.92,
+20.46
+],
+[
+20.46,
+20.7
+],
+[
+20.7,
+21.09
+],
+[
+21.09,
+21.4
+],
+[
+21.4,
+21.86
+],
+[
+21.86,
+22.41
+],
+[
+22.41,
+22.72
+],
+[
+22.72,
+22.96
+],
+[
+22.96,
+23.35
+],
+[
+23.35,
+23.58
+],
+[
+23.58,
+23.74
+],
+[
+23.74,
+23.97
+]
+]
+},
+{
+"start": 24.32,
+"end": 26.39,
+"text": "King went to Phars Films, in Dubai.",
+"cap": "King went to Phars Films, in Dubai.",
+"w": [
+[
+24.32,
+24.63
+],
+[
+24.63,
+24.93
+],
+[
+24.93,
+25.09
+],
+[
+25.09,
+25.47
+],
+[
+25.47,
+25.85
+],
+[
+25.85,
+26.01
+],
+[
+26.01,
+26.39
+]
+]
+},
+{
+"start": 26.74,
+"end": 30.53,
+"text": "A reported ₹175 crore, upfront.",
+"cap": "A reported *₹175 crore,* upfront.",
+"w": [
+[
+26.74,
+27.03
+],
+[
+27.03,
+28.2
+],
+[
+28.2,
+28.78
+],
+[
+28.78,
+29.51
+],
+[
+29.51,
+30.53
+]
+]
+},
+{
+"start": 31.03,
+"end": 34.7,
+"text": "King earns less than Pathaan abroad? Phars eats the gap.",
+"cap": "King earns less than Pathaan abroad? Phars eats the gap.",
+"w": [
+[
+31.03,
+31.35
+],
+[
+31.35,
+31.76
+],
+[
+31.76,
+32.09
+],
+[
+32.09,
+32.41
+],
+[
+32.41,
+32.99
+],
+[
+32.99,
+33.47
+],
+[
+33.47,
+33.88
+],
+[
+33.88,
+34.21
+],
+[
+34.21,
+34.45
+],
+[
+34.45,
+34.7
+]
+]
+},
+{
+"start": 35.05,
+"end": 35.63,
+"text": "Brave.",
+"cap": "Brave.",
+"w": [
+[
+35.05,
+35.63
+]
+]
+},
+{
+"start": 36.13,
+"end": 41.98,
+"text": "So for you: \"₹665 crore before release\" means the producer is safe.",
+"cap": "So for you: \"₹665 crore before release\" means the *producer* is safe.",
+"w": [
+[
+36.13,
+36.35
+],
+[
+36.35,
+36.67
+],
+[
+36.67,
+37.09
+],
+[
+37.09,
+37.62
+],
+[
+37.62,
+38.16
+],
+[
+38.16,
+38.79
+],
+[
+38.79,
+39.64
+],
+[
+39.64,
+40.18
+],
+[
+40.18,
+40.49
+],
+[
+40.49,
+41.35
+],
+[
+41.35,
+41.56
+],
+[
+41.56,
+41.98
+]
+]
+},
+{
+"start": 42.33,
+"end": 43.2,
+"text": "Not the film.",
+"cap": "Not the film.",
+"w": [
+[
+42.33,
+42.59
+],
+[
+42.59,
+42.85
+],
+[
+42.85,
+43.2
+]
+]
+},
+{
+"start": 43.7,
+"end": 48.42,
+"text": "Watch King's first overseas weekend, out Monday, 28 December.",
+"cap": "Watch King's first overseas weekend, out *Monday, 28 December.*",
+"w": [
+[
+43.7,
+44.17
+],
+[
+44.17,
+44.74
+],
+[
+44.74,
+45.21
+],
+[
+45.21,
+45.97
+],
+[
+45.97,
+46.63
+],
+[
+46.63,
+46.91
+],
+[
+46.91,
+47.48
+],
+[
+47.48,
+47.67
+],
+[
+47.67,
+48.42
+]
+]
+},
+{
+"start": 48.77,
+"end": 50.28,
+"text": "I find who's holding the risk.",
+"cap": "I find who's holding the risk.",
+"w": [
+[
+48.77,
+48.89
+],
+[
+48.89,
+49.14
+],
+[
+49.14,
+49.44
+],
+[
+49.44,
+49.86
+],
+[
+49.86,
+50.04
+],
+[
+50.04,
+50.28
+]
+]
+},
+{
+"start": 50.78,
+"end": 52.0,
+"text": "Pathaan set the bar.",
+"cap": "Pathaan set the bar.",
+"w": [
+[
+50.78,
+51.31
+],
+[
+51.31,
+51.54
+],
+[
+51.54,
+51.77
+],
+[
+51.77,
+52.0
+]
+]
+},
+{
+"start": 52.35,
+"end": 53.48,
+"text": "Dubai paid for it.",
+"cap": "Dubai paid for it.",
+"w": [
+[
+52.35,
+52.75
+],
+[
+52.75,
+53.08
+],
+[
+53.08,
+53.32
+],
+[
+53.32,
+53.48
+]
+]
+},
+{
+"start": 54.13,
+"end": 56.18,
+"text": "Follow the money. Not the headline.",
+"cap": "Follow the money. Not the headline.",
+"w": [
+[
+54.13,
+54.57
+],
+[
+54.57,
+54.79
+],
+[
+54.79,
+55.16
+],
+[
+55.16,
+55.38
+],
+[
+55.38,
+55.6
+],
+[
+55.6,
+56.18
+]
+]
+}
+]
+}

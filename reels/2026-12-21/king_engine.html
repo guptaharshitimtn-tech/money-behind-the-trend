@@ -1,0 +1,158 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:IV;font-weight:100 900;src:url(node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2)}
+@font-face{font-family:IV;font-weight:100 900;unicode-range:U+0100-024F,U+20A0-20CF;src:url(node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2)}
+@font-face{font-family:JM;font-weight:400;src:url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2)}
+@font-face{font-family:JM;font-weight:700;src:url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+@font-face{font-family:JM;font-weight:700;unicode-range:U+20A0-20CF;src:url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-ext-700-normal.woff2)}
+body{margin:0;background:#000}</style></head><body><canvas id="o" width="1080" height="1920"></canvas>
+<script>
+// MBT dark v5 engine, King: the overseas risk moved to Dubai (Dec 2026)
+const W=1080,H=1920,BG='#0D0D0C',INK='#F2EFE8',DIM='#6B6A66',MID='#A8A59C',Y='#FFD43B',PANEL='#191918',LINE='#2A2926';
+const L=110,R=850,CW=R-L; // content column; right 230 px and bottom 400 px kept clear
+const o=document.getElementById('o'),X=o.getContext('2d');
+const S=document.createElement('canvas');S.width=W;S.height=H;const c=S.getContext('2d');
+const cl=(x,l=0,h=1)=>Math.max(l,Math.min(h,x)),lerp=(p,q,t)=>p+(q-p)*t,pr=(t,s,e)=>cl((t-s)/(e-s));
+const eo=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const spring=x=>{x=cl(x);return 1-Math.exp(-6.5*x)*Math.cos(9.5*x)};
+const back=x=>{x=cl(x);const k=1.70158*1.15;return 1+(k+1)*Math.pow(x-1,3)+k*Math.pow(x-1,2)};
+// envelope: fades/blur in over [a,a+d], out over [b,b+d]
+const env=(t,a,b,d=.45)=>Math.min(eo(pr(t,a,a+d)),1-eio(pr(t,b,b+d)));
+let STORY=null;
+const F=(w,s)=>`${Math.round(w)} ${s}px IV`;
+function T(s,x,y,o2={}){c.save();c.globalAlpha*=o2.a??1;c.font=o2.f||F(o2.w??800,o2.s??60);c.fillStyle=o2.col||INK;c.textAlign=o2.al||'left';c.letterSpacing=(o2.ls??-0.03*(o2.s??60))+'px';c.fillText(s,x,y);c.restore();}
+function M(s,x,y,o2={}){T(s,x,y,{f:`${o2.w||700} ${o2.s||24}px JM`,ls:o2.ls??4,col:o2.col||DIM,a:o2.a,al:o2.al});}
+function tw(s,size,w){c.save();c.font=F(w,size);c.letterSpacing=(-0.03*size)+'px';const v=c.measureText(s).width;c.restore();return v;}
+function fit(s,maxW,size,w=900){while(size>30&&tw(s,size,w)>maxW)size-=2;return size;}
+function kin(s,x,y,size,t,t0,o2={}){const w1=o2.w??900,st=o2.st??.028,du=o2.du??.42;let cx=x;c.save();const base=c.globalAlpha;
+  for(let i=0;i<s.length;i++){const p=pr(t,t0+i*st,t0+i*st+du);if(p<=0)break;const ch=s[i];
+    c.font=F(lerp(120,w1,eo(p)),size);c.letterSpacing='0px';const wch=c.measureText(ch).width;
+    c.globalAlpha=base*cl(p*3)*(o2.a??1);c.fillStyle=o2.col||INK;c.fillText(ch,cx,y+(1-eo(p))*size*.35);cx+=wch-size*.035;}
+  c.restore();return cx;}
+function kinW(s,size,w=900){c.save();c.font=F(w,size);c.letterSpacing='0px';let tot=0;for(const ch of s)tot+=c.measureText(ch).width-size*.035;c.restore();return tot;}
+function slide(s,x,y,size,pin,pout,o2={}){if(pin<=0||pout>=1)return;c.save();c.beginPath();c.rect(0,y-size*1.05,W,size*1.4);c.clip();
+  T(s,x,y+(1-eo(pin))*size*1.2-eio(pout)*size*1.2,{s:size,...o2});c.restore();}
+function rr(x,y,w,h,r,col){if(w<=0||h<=0)return;r=Array.isArray(r)?r.map(v=>Math.max(0,Math.min(v,w/2,h/2))):Math.max(0,Math.min(r,w/2,h/2));c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill();}
+function rs(x,y,w,h,r,col,lw=2){c.strokeStyle=col;c.lineWidth=lw;c.beginPath();c.roundRect(x,y,w,h,r);c.stroke();}
+const inr=v=>'₹'+Math.round(v).toLocaleString('en-IN');
+function stamp(s,x,y,p,rot=-.1,size=54,col=INK){if(p<=0)return;c.save();c.translate(x,y);c.rotate(rot);const k=lerp(1.7,1,spring(p));c.scale(k,k);c.globalAlpha*=cl(p*2.5);
+  const w=tw(s,size,900)+s.length*(4+.03*size)+70;c.strokeStyle=col;c.lineWidth=6;c.strokeRect(-w/2,-size*.85,w,size*1.5);T(s,0,size*.32,{s:size,w:900,al:'center',ls:4,col});c.restore();}
+// ---------- beats from caption segments ----------
+let B={},Q=[];
+function beats(){Q=STORY.segs.map(s=>s.start);B={end:STORY.end,sg:Q[17],keep:Q[16]+1.2};}
+const q=i=>Q[Math.min(i,Q.length-1)];
+function board(t,x,y,kingVal,a0){ // overseas box office board
+  rr(x,y,CW,420,18,PANEL);rs(x,y,CW,420,18,'#3A3935',2);M('OVERSEAS GROSS · USD',x+40,y+60,{s:20,col:MID});
+  const rows=[['PATHAAN','$49M',1],['JAWAN','$49M',1],['KING',kingVal,0]];
+  rows.forEach((r,i)=>{const yy=y+150+i*110;T(r[0],x+40,yy,{s:56,w:900,col:r[2]?MID:INK});T(r[1],x+CW-40,yy,{s:56,w:900,al:'right',col:r[2]?MID:INK});
+    if(i<2){c.fillStyle=LINE;c.fillRect(x+40,yy+34,CW-80,2);}});}
+function sHook(t){const a=1-eio(pr(t,q(2)-.2,q(2)+.3));if(a<=0)return;c.save();c.globalAlpha=a;
+  const z=fit('Pathaan made $49M abroad.',CW,84);T('Pathaan made $49M abroad.',L,380,{s:z,w:900});T('King has to match it.',L,380+z*1.08,{s:z,w:300,col:MID});
+  const p=spring(pr(t,0,.5));c.save();c.translate(540,840);c.scale(lerp(.9,1,p),lerp(.9,1,p));c.translate(-540,-840);
+  board(t,L,620,(Math.floor(t*4)%2)?'?':' ?',1);c.restore();
+  M('PATHAAN AND JAWAN, 2023 · NDTV PROFIT',L,1080,{s:18,col:DIM});
+  stamp('OR DUBAI PAYS',L+CW/2,1220,pr(t,q(1)+2.2,q(1)+2.6),-.06,40,INK);c.restore();}
+function sOpen(t){const a=env(t,q(2)-.2,q(4)-.2,.4);if(a<=0)return;c.save();c.globalAlpha=a;
+  const p=spring(pr(t,q(2),q(2)+.6));c.save();c.translate(540,760);c.scale(lerp(.8,1,p),lerp(.8,1,p));c.translate(-540,-760);c.globalAlpha*=cl(p*2);
+  rr(L,560,CW,380,16,'#E9E6DE');for(let i=0;i<14;i++){c.fillStyle=(Math.floor(t*6)+i)%2?'#FFFFFF':'#BDBAB2';c.beginPath();c.arc(L+30+i*((CW-60)/13),580,8,0,7);c.fill();c.beginPath();c.arc(L+30+i*((CW-60)/13),920,8,0,7);c.fill();}
+  T('KING',540,790,{s:200,w:900,al:'center',col:'#111'});M('NOW SHOWING · 24 DEC',540,870,{s:24,al:'center',col:'#6B6A66'});c.restore();
+  slide("Who's holding",L,1120,84,pr(t,q(3),q(3)+.35),0,{w:900});slide('the risk?',L,1210,84,pr(t,q(3)+.15,q(3)+.5),0,{w:300,col:MID});
+  c.restore();}
+function s665(t){const a=env(t,q(4)-.2,q(6)-.2,.45);if(a<=0)return;c.save();c.globalAlpha=a;
+  slide('Not Shah Rukh.',L,480,fit('Not Shah Rukh.',CW,110),pr(t,q(4),q(4)+.35),0,{w:900});
+  const p=pr(t,q(5),q(5)+.5);if(p>0){c.save();c.globalAlpha*=eo(p);rr(L,600,CW,480,18,PANEL);M('RIGHTS SOLD BEFORE RELEASE · REPORTED',L+40,664,{s:20,col:MID});
+    const v=lerp(0,665,eo(pr(t,q(5)+.4,q(5)+1.6)));T('₹'+Math.round(v)+' cr',L+40,860,{s:190,w:900});M('SACNILK · TRADE REPORTS',L+40,940,{s:18,col:DIM});c.restore();}
+  stamp('PRODUCER: COVERED',L+CW/2,1220,pr(t,q(5)+2.4,q(5)+2.8),-.05,40,INK);c.restore();}
+function contract(x,y,w,h,top,title,kind,val,dark,p){if(p<=0)return;c.save();c.translate(x+w/2,y+h/2);c.rotate((1-spring(p))*(x<500?-.08:.08));c.scale(lerp(.85,1,spring(p)),lerp(.85,1,spring(p)));c.translate(-x-w/2,-y-h/2);c.globalAlpha*=cl(p*2);
+  rr(x,y,w,h,14,dark?PANEL:'#E9E6DE');const col=dark?INK:'#111',sub=dark?MID:'#6B6A66';
+  M(top,x+28,y+56,{s:18,col:sub});T(title,x+28,y+140,{s:fit(title,w-56,58),w:900,col});
+  for(let i=0;i<5;i++){c.fillStyle=dark?'#2A2926':'#D2CFC6';c.fillRect(x+28,y+190+i*30,w-56-(i%2)*80,8);}
+  M(kind,x+28,y+400,{s:20,col:sub});T(val,x+28,y+490,{s:fit(val,w-56,76),w:900,col});c.restore();}
+function sDeals(t){const a=env(t,q(6)-.2,q(9)-.2,.45);if(a<=0)return;c.save();c.globalAlpha=a;
+  const w=(CW-30)/2;
+  contract(L,560,w,560,'YASH RAJ FILMS','Pathaan, Jawan','COMMISSION','₹0 upfront',true,pr(t,q(6),q(6)+.6));
+  contract(L+w+30,560,w,560,'PHARS FILMS · DUBAI','King','MIN. GUARANTEE','₹175 cr',false,pr(t,q(7),q(7)+.6));
+  M('OVERSEAS RIGHTS · PINKVILLA VIA NDTV PROFIT, NOV 2026',L,1180,{s:18,col:DIM,a:eo(pr(t,q(7),q(7)+.5))});
+  stamp('PAID BEFORE A SHOW',L+w+30+w/2,790,pr(t,q(8)+1.2,q(8)+1.6),-.08,30,'#111');
+  c.restore();}
+function sGap(t){const a=env(t,q(9)-.2,q(11)-.2,.45);if(a<=0)return;c.save();c.globalAlpha=a;
+  slide('Less than Pathaan?',L,480,fit('Less than Pathaan?',CW,96),pr(t,q(9),q(9)+.35),0,{w:900});
+  slide('Phars eats the gap.',L,570,fit('Less than Pathaan?',CW,96),pr(t,q(9)+1.2,q(9)+1.6),0,{w:300,col:MID});
+  const bx=L+120,bw=220,base=1260,top=700;rr(bx,top,bw,base-top,12,PANEL);
+  const lvl=lerp(0,.62,eo(pr(t,q(9)+.4,q(9)+1.6)));rr(bx,base-(base-top)*lvl,bw,(base-top)*lvl,12,'#3A3935');
+  c.strokeStyle=INK;c.lineWidth=4;c.setLineDash([14,10]);c.beginPath();c.moveTo(bx-40,top+20);c.lineTo(bx+bw+60,top+20);c.stroke();c.setLineDash([]);
+  M('PATHAAN BAR · $49M',bx+bw+80,top+28,{s:20,col:INK});M('KING, OVERSEAS',bx,base+44,{s:18,col:DIM});
+  const gp=pr(t,q(9)+1.6,q(9)+2.1);if(gp>0){M('THE GAP',bx+bw+80,top+180,{s:24,col:INK,a:eo(gp)});M('PHARS PAYS IT',bx+bw+80,top+218,{s:20,col:MID,a:eo(gp)});}
+  stamp('BRAVE.',L+CW-150,1180,pr(t,q(10),q(10)+.35),-.1,48,INK);c.restore();}
+function sShred(t){const a=env(t,q(11)-.2,q(13)-.2,.45);if(a<=0)return;c.save();c.globalAlpha=a;
+  const sh=eio(pr(t,q(12),q(12)+.7));const x=L,y=620,w=CW,h=360,n=8;
+  for(let i=0;i<n;i++){c.save();c.beginPath();c.rect(x+i*w/n,y-200,w/n-2*sh,h+600);c.clip();c.translate(0,sh*(160+i%3*70));c.rotate(sh*(i%2?.04:-.04));
+    rr(x,y,w,h,16,'#E9E6DE');M('THE HEADLINE',x+36,y+60,{s:18,col:'#6B6A66'});T('"₹665 crore before',x+36,y+170,{s:64,w:900,col:'#111'});T('release. Safe bet."',x+36,y+250,{s:64,w:900,col:'#111'});c.restore();}
+  const r=pr(t,q(12)+.6,q(12)+1.0);if(r>0){T('Producer: safe.',L,1200,{s:76,w:900,a:eo(r)});T('Film: not yet.',L,1290,{s:76,w:300,col:MID,a:eo(r)});}
+  c.restore();}
+function sWatch(t){const a=env(t,q(13)-.2,q(15)-.2,.45);if(a<=0)return;c.save();c.globalAlpha=a;
+  M('WATCH',L,520,{s:26,col:MID,ls:10});'28DEC'.split('').forEach((ch,i)=>{const fx=L+i*150+(i>1?40:0);flap(ch,fx,560,132,190,t,q(13)+.6+i*.12);});
+  const kp=pr(t,q(13)+1.4,q(13)+1.8);if(kp>0){T('First overseas',L,920,{s:84,w:900,a:eo(kp)});T('weekend.',L,1010,{s:84,w:300,col:MID,a:eo(kp)});}
+  c.restore();}
+function flap(ch,x,y,w,h,t,t0){const p=pr(t,t0,t0+.35);rr(x,y,w,h,10,PANEL);c.fillStyle='#0D0D0C';c.fillRect(x,y+h/2-1,w,2);
+  const show=p>=1?ch:'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'[Math.floor(t*24+x)%36];T(show,x+w/2,y+h*.76,{s:h*.72,w:900,al:'center',col:INK,a:t>=t0-.1?1:0});}
+function sLoop(t){const a=env(t,q(15)-.2,B.sg-.1,.45);if(a>0){c.save();c.globalAlpha=a;board(t,L,560,'?',1);
+    slide('Dubai paid for it.',L,1150,fit('Dubai paid for it.',CW,90),pr(t,q(16),q(16)+.35),0,{w:900});c.restore();}
+  const sg=pr(t,B.sg,B.sg+.5);if(sg>0){c.save();c.globalAlpha=eo(sg);const z=fit('Follow the money.',CW,96);T('Follow the money.',L,780,{s:z,w:900});T('Not the headline.',L,880,{s:z,w:300,col:MID});
+    M('SOURCES IN THE CAPTION',L,980,{s:20,col:DIM});c.restore();}}
+const OY=110;function sOver(t){}
+
+// ---------- captions (word by word from real word times) ----------
+function captions(t){if(t>B.keep+.5)return;const sg=STORY.segs.find(s=>t>=s.start-.08&&t<=s.end+.3);if(!sg)return;
+  const words=sg.cap.split(' ');c.save();c.font=F(800,46);c.letterSpacing='-1px';
+  const lines=[[]];let w=0;words.forEach(wd=>{const ww=c.measureText(wd.replace(/\*/g,'')+' ').width;if(w+ww>860&&lines[lines.length-1].length){lines.push([]);w=0;}lines[lines.length-1].push(wd);w+=ww;});
+  const n=sg.w.length,m=words.length;let idx=0,span=false;
+  lines.forEach((ln,li)=>{const lw=c.measureText(ln.join(' ').replace(/\*/g,'')).width;let x=540-lw/2;const y=1560+li*58-(lines.length-1)*29;
+    ln.forEach(wd=>{const st=wd.startsWith('*'),en=wd.endsWith('*')||wd.replace(/[.,?!]$/,'').endsWith('*');if(st)span=true;const hot=span;if(en)span=false;const clean=wd.replace(/\*/g,'');const ww=c.measureText(clean).width;const on=t>=sg.w[Math.min(n-1,Math.floor(idx*n/m))][0];
+      if(hot&&on){c.fillStyle=Y;c.fillRect(x-6,y-42,ww+12,54);c.fillStyle='#111';}else c.fillStyle=on?INK:DIM;
+      c.fillText(clean,x,y);x+=ww+c.measureText(' ').width;idx++;});});
+  c.restore();}
+// ---------- the travelling token (the only yellow besides caption highlights) ----------
+let TK=[];
+function tokenAt(t){if(t<=TK[0].t)return TK[0];for(let i=1;i<TK.length;i++){const p=TK[i-1],q=TK[i];if(t<=q.t){const u=(q.ease||eio)((t-p.t)/(q.t-p.t));const r={};for(const k of ['x','y','w','h','r','a'])r[k]=lerp(p[k]??1,q[k]??1,u);return r;}}return TK[TK.length-1];}
+function token(t){const k=tokenAt(t);if((k.a??1)<=0.01)return;c.save();c.globalAlpha=k.a??1;rr(k.x-k.w/2,k.y-k.h/2,k.w,k.h,Math.min(k.r,k.w/2,k.h/2),Y);c.restore();}
+function buildToken(){const z=fit('Pathaan made $49M abroad.',CW,84);const px=L+tw('King has to match it.',z,300)+10;const w=(CW-30)/2;
+  TK=[{t:0,x:px+6,y:380+z*1.08-8,w:18,h:18,r:3},{t:q(0)+1.2,x:px+6,y:380+z*1.08-8,w:18,h:18,r:3},
+   {t:q(0)+2,x:L+CW-90,y:620+150+220-18,w:70,h:84,r:10,ease:back},{t:q(2)-.2,x:L+CW-90,y:620+150+220-18,w:70,h:84,r:10},
+   {t:q(3)+.6,x:L+tw("Who's holding",84,900)+40,y:1100,w:30,h:30,r:15,ease:back},{t:q(5)+.3,x:L+tw("Who's holding",84,900)+40,y:1100,w:30,h:30,r:15},
+   {t:q(5)+1.6,x:L+40+330,y:884,w:660,h:14,r:7,ease:back},{t:q(7),x:L+40+330,y:884,w:660,h:14,r:7},
+   {t:q(7)+.8,x:L+w+30+28+(w-56)/2,y:560+512,w:w-56,h:12,r:6,ease:back},{t:q(9)+.2,x:L+w+30+28+(w-56)/2,y:560+512,w:w-56,h:12,r:6},
+   {t:q(9)+2.1,x:L+120+110,y:700+20+((1260-700)*.38-20)/2,w:220,h:(1260-700)*.38-24,r:10,ease:eo},{t:q(11),x:L+120+110,y:700+20+((1260-700)*.38-20)/2,w:220,h:(1260-700)*.38-24,r:10},
+   {t:q(12)+1.0,x:L+300,y:1222,w:560,h:12,r:6,ease:back},{t:q(13),x:L+300,y:1222,w:560,h:12,r:6},
+   {t:q(13)+1.4,x:L+40+150*2+66,y:560+190+22,w:3*150-18,h:12,r:6,ease:back},{t:q(15),x:L+40+150*2+66,y:560+190+22,w:3*150-18,h:12,r:6},
+   {t:q(15)+.6,x:L+CW-90,y:560+150+220-18,w:70,h:84,r:10,ease:back},{t:B.sg,x:L+CW-90,y:560+150+220-18,w:70,h:84,r:10},
+   {t:B.sg+.6,x:L+tw('Not the headline',fit('Follow the money.',CW,96),300)+14,y:872,w:18,h:18,r:3,ease:back},{t:B.end,x:L+tw('Not the headline',fit('Follow the money.',CW,96),300)+14,y:872,w:18,h:18,r:3}];}
+
+// ---------- fixed furniture ----------
+let PEGS=[],BGW=[];const CHIP='';function furn(){PEGS=[[0,'PINKVILLA VIA NDTV PROFIT'],[q(2)-.2,'RELEASE · 24 DEC'],[q(4)-.2,'SACNILK · TRADE REPORTS'],[q(6)-.2,'NDTV PROFIT · NOV 2026'],[q(11)-.2,'WHAT THIS MEANS FOR YOU'],[q(13)-.2,'WHAT TO WATCH NEXT']];
+BGW=[[0,'$49M'],[q(2),'KING'],[q(4),'₹665 CR'],[q(6),'₹175 CR'],[q(9),'GAP'],[q(11),'SAFE?'],[q(13),'28.12'],[q(15),'$49M']];}
+function furniture(t){c.save();c.font='400 24px JM';c.letterSpacing='5px';c.fillStyle=DIM;c.fillText('THE MONEY BEHIND',L,140);const lw=c.measureText('THE MONEY BEHIND ').width;c.font='700 24px JM';c.fillStyle=INK;c.fillText('THE TREND',L+lw,140);c.restore();
+  // receipts chip
+  if(CHIP){c.save();rr(L,176,200,46,6,INK);M(CHIP,L+100,207,{s:20,col:'#111',al:'center',ls:3});c.restore();}const PX=CHIP?L+214:L;
+  // peg chip flips on each change
+  let k=0;for(let i=0;i<PEGS.length;i++)if(t>=PEGS[i][0])k=i;const fl=k===0?1:pr(t,PEGS[k][0],PEGS[k][0]+.3);
+  c.save();c.beginPath();c.rect(PX,170,560,60);c.clip();const dy=(1-eo(fl))*40;
+  if(k>0&&fl<1){c.globalAlpha=1-eo(fl);rs(PX,176-dy*0+(-eo(fl)*40),0,0,0,MID);M(PEGS[k-1][1],PX+18,207-eo(fl)*40,{s:20,col:MID,ls:3});c.globalAlpha=1;}
+  M(PEGS[k][1],PX+18,207+dy,{s:20,col:MID,ls:3});c.restore();
+  c.save();c.strokeStyle='#3A3935';c.lineWidth=2;c.strokeRect(PX,176,Math.min(560,24+tw(PEGS[k][1],20,700)*0+PEGS[k][1].length*15.2),46);c.restore();}
+function bgWord(t){let k=0;for(let i=0;i<BGW.length;i++)if(t>=BGW[i][0])k=i;const nx=k+1<BGW.length?BGW[k+1][0]:B.end+1;
+  const a=Math.min(pr(t,BGW[k][0],BGW[k][0]+.5),1-pr(t,nx-.5,nx));c.save();c.globalAlpha=cl(a);c.font=F(900,400);c.letterSpacing='-18px';c.strokeStyle='rgba(255,255,255,.05)';c.lineWidth=3;c.strokeText(BGW[k][1],-100-(t-BGW[k][0])*16,1250);c.restore();}
+function scene(t){c.setTransform(1,0,0,1,0,0);c.filter='none';c.globalAlpha=1;c.fillStyle=BG;c.fillRect(0,0,W,H);
+  const cam=1+.05*eio(t/B.end),dx=Math.sin(t*.35)*9,dy=Math.cos(t*.27)*7;
+  c.save();c.translate(540,900);c.scale(1+(cam-1)*.4,1+(cam-1)*.4);c.translate(-540+dx*.4,-900+dy*.4);bgWord(t);c.restore();
+  c.save();c.translate(540,900);c.scale(cam,cam);c.translate(-540+dx,-900+dy+OY);
+  sHook(t);sOpen(t);s665(t);sDeals(t);sGap(t);sShred(t);sWatch(t);sLoop(t);token(t);
+  c.restore();furniture(t);captions(t);}
+const G=document.createElement('canvas');G.width=W/2;G.height=H/2;const gc=G.getContext('2d');
+function grain(seed){const id=gc.createImageData(G.width,G.height);let s=seed*9301+49297;for(let i=0;i<id.data.length;i+=4){s=(s*9301+49297)%233280;const v=s/233280*255;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=10;}gc.putImageData(id,0,0);}
+window.ready=async()=>{await document.fonts.load('900 40px IV');await document.fonts.load('700 20px JM');await document.fonts.load('400 20px JM');await document.fonts.ready;};
+window.setup=s=>{STORY=s;beats();furn();buildToken();};
+window.frame=(t,N=6,FPS=30)=>{X.clearRect(0,0,W,H);for(let k=0;k<N;k++){const tt=t+(k/N)*(.5/FPS);scene(tt);X.globalAlpha=1/(k+1);X.drawImage(S,0,0);}
+  X.globalAlpha=1;grain(Math.floor(t*30));X.drawImage(G,0,0,W,H);
+  const g=X.createRadialGradient(540,900,500,540,900,1250);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.45)');X.fillStyle=g;X.fillRect(0,0,W,H);
+  return o.toDataURL('image/jpeg',.9);};
+</script></body></html>
