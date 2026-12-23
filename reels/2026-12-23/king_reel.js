@@ -4,7 +4,7 @@ function beats(){Q=STORY.segs.map(s=>s.start);B={end:STORY.end,sg:Q[17],keep:Q[1
 const q=i=>Q[Math.min(i,Q.length-1)];const cu=k=>(STORY.cues||{})[k];
 const OY=110;
 const CHIP='';let PEGS=[],BGW=[],PUSH=[];
-function furn(){PEGS=[[0,'OVERSEAS BOX OFFICE'],[q(3)-.2,'PRE-RELEASE RIGHTS · REPORTED'],[q(6)-.2,'OVERSEAS DEALS · REPORTED'],[q(14)-.2,'WHAT TO WATCH']];
+function furn(){PUSH=[[9.8,12.6,14.2,17.3,540,860,1.12],[18.9,21.6,24.0,27.0,540,860,1.10],[35.8,38.6,39.4,41.9,540,900,1.12],[42.4,44.6,45.2,46.6,540,860,1.10]];PEGS=[[0,'OVERSEAS BOX OFFICE'],[q(3)-.2,'PRE-RELEASE RIGHTS · REPORTED'],[q(6)-.2,'OVERSEAS DEALS · REPORTED'],[q(14)-.2,'WHAT TO WATCH']];
   BGW=[[0,'$49M'],[q(3),'RISK'],[q(6),'SWITCH'],[q(10),'GAP'],[q(12),'SAFE'],[q(14),'MON 28'],[q(15),'THE BAR']];}
 const sc=(t,a,b,fn,d=.4)=>{const e=env(t,a,b,d);if(e<=0)return;c.save();c.globalAlpha=e;fn(e);c.restore();};
 // chart geometry shared by the hook, the gap and the loop

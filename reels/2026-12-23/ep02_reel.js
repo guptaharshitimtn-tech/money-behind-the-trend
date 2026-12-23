@@ -4,7 +4,7 @@ function beats(){Q=STORY.segs.map(s=>s.start);B={end:STORY.end,sg:Q[25],keep:Q[2
 const q=i=>Q[Math.min(i,Q.length-1)];const cu=k=>(STORY.cues||{})[k];
 const OY=110;
 const CHIP='FORGOTTEN MONEY · EP 02';let PEGS=[],BGW=[],PUSH=[];
-function furn(){PEGS=[[0,'INDIA TODAY · 10 JUN 2026'],[q(8)-.2,'ELECTRICITY ACT, 2003'],[q(15)-.2,'NEW INDIAN EXPRESS · INDIA TODAY'],[q(17)-.2,'WHAT THIS MEANS FOR YOU']];
+function furn(){PUSH=[[0.0,2.6,5.2,7.8,540,820,1.12],[8.3,10.6,11.0,13.6,540,860,1.16],[14.6,16.6,17.0,19.6,540,900,1.10],[20.2,23.0,24.6,28.0,540,760,1.10],[30.4,32.8,33.4,35.4,540,820,1.10],[35.9,38.2,38.9,41.3,540,700,1.16],[41.4,43.0,43.6,46.4,540,1000,1.12],[62.4,64.6,65.0,67.0,540,820,1.10]];PEGS=[[0,'INDIA TODAY · 10 JUN 2026'],[q(8)-.2,'ELECTRICITY ACT, 2003'],[q(15)-.2,'NEW INDIAN EXPRESS · INDIA TODAY'],[q(17)-.2,'WHAT THIS MEANS FOR YOU']];
   BGW=[[0,'₹300 CR'],[q(3),'EVERY YEAR'],[q(5),'DEPOSIT'],[q(8),'SEC 47'],[q(12),'CREDIT'],[q(15),'₹217 CR'],[q(17),'CATCHES'],[q(22),'CHECK']];}
 const sc=(t,a,b,fn,d=.4)=>{const e=env(t,a,b,d);if(e<=0)return;c.save();c.globalAlpha=e;fn(e);c.restore();};
 const XF={
@@ -23,7 +23,7 @@ function bill(t,o2={}){rr(BX,BY,BW,BH,20,'#E9E6DE');M('ELECTRICITY BILL',BX+36,B
 function sHook(t){sc(t,-1,q(3)-.25,()=>{
   const z=fit('₹300 crore of interest.',CW,100);if(t<.05)T('₹300 crore of interest.',L,400,{s:z,w:900});else kin('₹300 crore of interest.',L,400,z,t+.3,0,{w:900,st:.012,du:.25});
   const h2=pr(t,q(1),q(1)+.35);if(h2>0)T('Not paid on time.',L,400+z*1.05,{s:z,w:300,col:MID,a:eo(h2)});
-  bill(t,{});stamp('NOT CREDITED',BX+BW-190,IROW+60,pr(t,4.6,5.0),-.08,34,'#111');
+  {const bp=spring(pr(t,.3,.8));c.save();c.translate(540,BY+BH/2);c.scale(lerp(.6,1,bp),lerp(.6,1,bp));c.translate(-540,-BY-BH/2);c.globalAlpha*=cl(bp*2);bill(t,{});c.restore();}stamp('NOT CREDITED',BX+BW-190,IROW+60,pr(t,4.6,5.0),-.08,34,'#111');
   const u=pr(t,q(2),q(2)+.4);if(u>0)M('UTTAR PRADESH · STILL PENDING IN JUNE 2026',L,BY+BH+60,{s:20,col:INK,a:eo(u)});});}
 const DC=[540,860],DR=210;
 function sPromise(t){sc(t,q(3)-.25,q(5)-.25,()=>{
@@ -60,7 +60,7 @@ function panel(y,lbl,val,sub,p,a=1){if(p<=0)return;c.save();c.globalAlpha*=cl(p*
 function sProof(t){sc(t,q(15)-.25,q(17)-.25,()=>{
   M('INTEREST ON YOUR DEPOSIT',L,480,{s:26,col:INK,ls:8});
   const v1=lerp(0,217,eo(pr(t,37.6,39.4)));panel(560,'ODISHA · TATA POWER DISCOMS · 2024-25',t>37.55?'₹'+Math.round(v1)+' crore':'','CREDITED IN BILLS · AT 6.5% · NEW INDIAN EXPRESS',spring(pr(t,q(15),q(15)+.6)));
-  const v2=lerp(0,4616,eo(pr(t,42.8,45.0)));panel(860,'UTTAR PRADESH · POWER COMPANIES',t>42.75?inr(v2)+' crore':'','DEPOSITS HELD · INDIA TODAY, JUN 2026',spring(pr(t,q(16),q(16)+.6)));});}
+  const v2=lerp(0,4616,eo(pr(t,42.8,45.0)));c.save();c.translate((1-eo(pr(t,q(16),q(16)+.6)))*760,0);panel(860,'UTTAR PRADESH · POWER COMPANIES',t>42.75?inr(v2)+' crore':'','DEPOSITS HELD · INDIA TODAY, JUN 2026',pr(t,q(16),q(16)+.2));c.restore();stamp('CREDITED',L+CW-160,600,pr(t,39.45,39.85),-.08,34,INK);});}
 const CH=[['CASH',0],['CHEQUE',1],['DRAFT',2]];const chX=i=>L+40+i*170+70;
 function sCatch(t){sc(t,q(17)-.25,q(21)-.25,()=>{
   slide('Two catches.',L,480,110,pr(t,q(17),q(17)+.35),0,{w:900});
