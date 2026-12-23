@@ -1,6 +1,6 @@
 # Reel standard: the coin
 
-Set 22 Dec 2026 after the Receipts #2 coin cut. Start every reel from `reels/2026-12-21/receipts2_engine_coin.html` + `receipts2_coin.js`.
+Set 22 Dec 2026 after the Receipts #2 coin cut. Start every reel from the 3D kit in `reels/ep02-3d` (read its README).
 
 1. One yellow ₹ coin travels from the first frame to the last. It starts on the subject and ends as the full stop of the sign-off. It leaves frame only when the money leaves in the story, and comes back.
 2. The coin acts on props; it never replaces them. Cards, boxes, panels, tiles, phones stay. The coin drops in, spins while counters run, rolls along bars, hops tiles, docks beside numbers, becomes the dot of "?".
