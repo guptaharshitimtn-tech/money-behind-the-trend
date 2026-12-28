@@ -103,5 +103,5 @@ window.frame=(t,maxN,q)=>{let n=1;if(maxN>1){const a=proj(t),b=proj(t+.5/30);let
 // ---------- cover: 1080x1920, everything that matters inside the 3:4 grid crop (y 240 to 1680) ----------
 window.cover=()=>{pose(1.6);cam.position.z+=1.2;cam.position.y+=.1;cam.updateMatrixWorld();R.render(scene,cam);o.globalAlpha=1;o.drawImage(R.domElement,0,0);o.drawImage(vig,0,0);o.drawImage(grains[0],0,0,W,H);const c=o;
  c.save();c.font='700 25px JM';c.letterSpacing='4px';c.strokeStyle='#8A877F';c.lineWidth=2;const s='RECEIPTS · #4',w=c.measureText(s).width;c.strokeRect(LX,290,w+46,58);c.fillStyle=INK;c.fillText(s,LX+24,328);c.restore();
- line(c,'You can cancel',LX-3,462,112,900,INK,0,-1);line(c,'Harry Potter. Saudi can’t.',LX-3,560,78,300,'#C2BEB4',0,-1);line(c,'Main nikal kab sakta hoon?',LX-3,1570,64,800,INK,0,-1);
+ line(c,'You can cancel.',LX-3,456,116,900,INK,0,-1);line(c,'Saudi can’t.',LX-3,568,116,900,'#A5A199',0,-1);c.save();c.textAlign='center';c.fillStyle=INK;c.font='900 62px Inter';c.fillText('$10 billion',794,1296);c.restore();line(c,'Main nikal kab sakta hoon?',LX-3,1570,64,800,INK,0,-1);
  return out.toDataURL('image/png');};
