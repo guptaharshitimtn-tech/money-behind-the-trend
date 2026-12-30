@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path'),{execSync}=require('child_process');const FPS=30,END=41.7;
+async function open(){const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('PAGE ERROR',e.message));await p.goto('file://'+path.join(__dirname,'index.html'));await p.evaluate(()=>window.ready());return{b,p}}
+const grab=async(p,t,n)=>Buffer.from((await p.evaluate(([t,n])=>window.frame(t,n),[t,n])).split(',')[1],'base64');
+(async()=>{const[m,a]=process.argv.slice(2);if(m=='stills'){fs.rmSync('stills',{recursive:true,force:true});fs.mkdirSync('stills');const{b,p}=await open();for(const t of a.split(',').map(Number))fs.writeFileSync(`stills/s_${t.toFixed(2).padStart(5,'0')}.jpg`,await grab(p,t,1));await b.close();return}
+const tot=Math.round(END*FPS),d='frames';fs.rmSync(d,{recursive:true,force:true});fs.mkdirSync(d);let nx=0;await Promise.all([0,1,2,3].map(async()=>{const{b,p}=await open();while(nx<tot){const s=nx;nx+=15;for(let f=s;f<Math.min(tot,s+15);f++)fs.writeFileSync(`${d}/${String(f).padStart(5,'0')}.jpg`,await grab(p,f/FPS,4))}await b.close()}));
+execSync(`ffmpeg -v error -y -framerate ${FPS} -i ${d}/%05d.jpg -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -movflags +faststart ${a}`);console.log('done',tot)})();
