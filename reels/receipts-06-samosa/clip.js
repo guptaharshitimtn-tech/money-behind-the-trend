@@ -1,0 +1,2 @@
+// node clip.js from to dir step: quick frames for one shot
+const {execSync}=require('child_process');const[a,b,d]=process.argv.slice(2);const t=[];for(let x=+a;x<+b;x+=1/15)t.push(x.toFixed(3));require('fs').mkdirSync(d,{recursive:true});const k=4;Promise.all([...Array(k)].map((_,i)=>new Promise(r=>require('child_process').execFile('node',['render.js','stills',t.filter((_,j)=>j%k===i).join(','),d],r))));
