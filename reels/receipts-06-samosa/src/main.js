@@ -11,13 +11,13 @@ function path(){
  const F=(t,x,y,z,o={})=>({t,p:[x,y,z],r:o.r||[0,0],s:o.s||1,e:o.e||'io',ex:o.ex,arc:o.arc||0,roll:o.roll||0,turn:o.turn||0,z:o.z});
  const fl=(x,z=1.3)=>[x,CR,z];const p=(t,a,o)=>F(t,...a,o);const s=T.s,e=T.e;const dl=1.35+.5+CR;
  K=[F(0,-1.55,.34+CR,2.2),F(.06,-1.55,.34+CR,2.2),F(.7,-1.55,.34+CR,2.2,{turn:1,arc:.35,e:'sm'}),F(s(1)+.3,-1.55,.34+CR,2.2),F(s(1)+1.3,.9,.34+CR,2.2,{e:'sm',roll:1}),F(s(2)+.2,.9,.34+CR,2.2),F(e(2)+.2,2.0,.34+CR,2.2,{e:'sm',roll:1}),
-  p(s(3)+.9,fl(X.st-2.6,1.9),{e:'sm',arc:.2,turn:1}),p(s(3,1)+.2,fl(X.st-.9,1.95),{e:'sm',roll:1}),p(s(3,1)+1.0,fl(X.st+.6,1.95),{e:'sm',roll:1}),p(e(3,1),fl(X.st+.6,1.95)),
-  p(s(4)+.5,fl(X.db-1.75,1.5),{e:'sm',roll:1}),p(s(4,3)+.1,fl(X.db-1.75,1.5)),F(s(4,3)+.75,X.db,dl,0,{e:'sm',arc:.7,turn:1}),F(e(4,3)+.05,X.db,dl,0),
+  F(s(3)+.75,X.st-2.3,1.9,.2,{e:'sm',arc:.7,turn:1}),F(s(3)+1.3,X.st-.75,.07+CR,-.1,{e:'sm',arc:.5,turn:1}),F(s(3,1)+.25,X.st-.75,.07+CR,-.1),F(s(3,1)+1.1,X.st+.8,.07+CR,-.1,{e:'sm',roll:1}),F(e(3,1)+.02,X.st+.8,.07+CR,-.1),F(e(3,1)+.3,X.st+2.9,2.0,.6,{e:'sm',arc:.5,turn:1}),
+  p(s(4)+.5,fl(X.db-1.75,1.5),{e:'sm',roll:1}),p(s(4,3)+.1,fl(X.db-1.75,1.5)),F(s(4,3)+.8,X.db,dl,0,{e:'sm',arc:1.3,turn:1}),F(e(4,3)+.05,X.db,dl,0),
   p(s(5)+.6,fl(X.cn-1.55,1.2),{e:'sm',arc:.2,turn:1}),p(s(5,1)+.2,fl(X.cn-1.55,1.2)),p(s(5,2),fl(X.cn+1.35,1.3),{e:'sm',roll:1}),p(e(5,2)+.1,fl(X.cn+1.35,1.3)),
   p(s(6)+.6,fl(X.tg-2.0,1.45),{e:'sm',roll:1}),p(s(6)+2.7,fl(X.tg-2.0,1.45)),p(s(6,1)-.1,fl(X.tg+.34,1.45),{e:'sm',roll:1}),p(e(6,2)+.1,fl(X.tg+.34,1.45)),
   p(s(7)+.6,fl(X.sb-1.8,1.0),{e:'sm',roll:1}),p(s(7,1)+.3,fl(X.sb-1.8,1.0)),p(s(7,2)+.3,fl(X.sb-.45,1.0),{e:'sm',roll:1}),p(e(7,2)+.1,fl(X.sb-.45,1.0)),
   p(s(8)+1.0,fl(X.sp+.2,1.5),{e:'sm',roll:1}),p(s(8,1)-.1,fl(X.sp+.2,1.5)),F(s(8,2)-.05,X.sp+1.35,1.68+CR,.5,{e:'sm',arc:.5,turn:1}),F(e(8,2)+.02,X.sp+1.35,1.68+CR,.5),
-  p(s(9)+.15,fl(X.lb-1.95,1.5),{e:'sm',arc:.4,turn:1}),p(s(9,1)-.15,fl(X.lb-1.95,1.5)),F(s(9,1)+.35,X.lb+LB.bx,1.95+CR,0,{e:'sm',arc:1.0,turn:1}),F(e(9,1)+.15,X.lb+LB.bx,1.95+CR,0),
+  p(s(9)+.15,fl(X.lb-1.95,1.5),{e:'sm',arc:.4,turn:1}),p(s(9,1)-.15,fl(X.lb-1.95,1.5)),F(s(9,1)+.35,X.lb+LB.bx,2.06+CR,0,{e:'sm',arc:1.0,turn:1}),F(e(9,1)+.15,X.lb+LB.bx,2.06+CR,0),
   p(s(10)+.55,fl(X.bt-.1,1.3),{e:'sm',arc:.2,turn:1}),p(s(10,2),fl(X.bt-.1,1.3)),p(s(10,2)+.6,fl(X.bt+1.05,1.3),{e:'sm',roll:1}),p(e(10,3)+.02,fl(X.bt+1.05,1.3)),
   p(s(11)+.4,fl(X.op-1.75,1.5),{e:'sm',roll:1}),p(s(11,1)-.05,fl(X.op-1.75,1.5)),F(s(11,1)+.6,X.op+.3,1.5+CR,.75,{e:'sm',arc:.8,turn:1}),F(CO-.3,X.op+.3,1.5+CR,.75),
   F(CO+.4,X.end+.3,2.1,.6,{e:'sm',arc:1.0,s:.68}),F(END+1,X.end+.3,2.1,.6,{s:.68})];
@@ -27,7 +27,7 @@ function coinAt(t){let i=1;while(i<K.length-1&&t>K[i].t)i++;const a=K[i-1],b=K[i
 // ---------- camera: targets, smoothed by a critically damped spring so every move eases ----------
 // x: number, or 'c' to track the coin. [t, x, y, distance, pitch, yaw]
 let C=[];function cams(){const s=T.s,e=T.e;C=[[0,0,1.95,18.2,.12,.07],[.05,0,1.95,16.9,.12,0],[s(1),.1,2.0,17.6,.11,-.05],[s(2),.25,1.9,17.0,.13,.04],[e(2)+.25,'c',1.95,18.6,.12,0],[s(3)+.7,X.st,1.9,19,.3,.06],[s(3,1)+.3,X.st,1.85,17.6,.34,-.05],[s(4)-.1,X.db,1.9,18.6,.17,.05],[s(4,2)+.3,X.db,1.9,17.4,.2,-.05],[s(4,3)+.4,X.db,1.85,16.8,.12,.03],[e(4,3)+.15,X.cn,1.95,18.6,.07,.05],[s(5,2),X.cn,2.05,16.8,.06,-.04],[e(5,2)+.25,X.tg,1.95,18.8,.07,.05],[s(6)+2.4,X.tg,1.9,17.8,.07,-.03],[s(6,1),X.tg,1.8,17.0,.08,.03],[e(6,2)+.15,X.sb,2.0,19.2,.04,.05],[s(7,1),X.sb,2.0,18.0,.03,-.04],[s(8)-.1,X.sp,1.95,19.0,.05,.06],[s(8,2)-.2,X.sp,2.0,17.6,.04,-.05],[e(8,2)+.1,X.lb,1.85,18.6,.1,.05],[s(9,1)+.2,X.lb+.05,1.85,17.8,.1,-.04],[e(9,1)+.2,X.bt,2.0,19.2,.05,.05],[s(10,1)+.5,X.bt,2.0,18.0,.04,-.03],[e(10,3)+.05,X.op,1.9,18.4,.16,.05],[s(11,1),X.op,1.9,17.0,.2,-.04],[CO-.05,X.end,3.0,15.0,0,0]];}
-function simCam(){const dt=1/240,n=Math.ceil((END+.6)/dt);let s=C[0].slice(1).map(v=>[v,0]),i=0;camT=new Float32Array((n+1)*5);for(let f=0;f<=n;f++){const t=f*dt;while(i<C.length-1&&t>=C[i+1][0])i++;const g=C[i].slice(1);if(g[0]==='c')g[0]=coinAt(t+.20).p[0];for(let j=0;j<5;j++){const w=j===0?9.5:j===1?5.2:4.2;const a=w*w*(g[j]-s[j][0])-2*w*s[j][1];s[j][1]+=a*dt;s[j][0]+=s[j][1]*dt;camT[f*5+j]=s[j][0];}}}
+function simCam(){const dt=1/240,n=Math.ceil((END+.6)/dt);let s=C[0].slice(1).map(v=>[v,0]),i=0;camT=new Float32Array((n+1)*5);for(let f=0;f<=n;f++){const t=f*dt;while(i<C.length-1&&t>=C[i+1][0])i++;const g=C[i].slice(1);if(g[0]==='c')g[0]=coinAt(t+.20).p[0];else if(t<CO-.3){const q=coinAt(t+.13).p[0];g[0]=Math.max(q-1.9,Math.min(q+1.9,g[0]));}for(let j=0;j<5;j++){const w=j===0?9.5:j===1?5.2:4.2;const a=w*w*(g[j]-s[j][0])-2*w*s[j][1];s[j][1]+=a*dt;s[j][0]+=s[j][1]*dt;camT[f*5+j]=s[j][0];}}}
 function camAt(t){const f=cl(t*240,0,camT.length/5-2),i=Math.floor(f),u=f-i;return[0,1,2,3,4].map(j=>lerp(camT[i*5+j],camT[i*5+5+j],u));}
 let KK=[];const kick=t=>KK.reduce((a,[h,k])=>{const d=t-h;return d>0&&d<.7?a+Math.sin(d*42)*Math.exp(-d*8)*k:a;},0);
 function pose(t){upd.world=upd(t);const q=coinAt(t);coin.position.set(...q.p);coin.rotation.set(q.rx,q.ry,q.rz);coin.scale.setScalar(q.s);
@@ -96,7 +96,7 @@ window.frame=(t,maxN,q)=>{let n=1;if(maxN>1){const a=proj(t),b=proj(t+.5/30);let
  for(let k=0;k<n;k++){pose(t+k/n*.5/30);R.render(scene,cam);o.globalAlpha=1/(k+1);o.drawImage(R.domElement,0,0);}o.globalAlpha=1;pose(t);
  o.drawImage(vig,0,0);o.drawImage(grains[Math.floor(t*30)%8],0,0,W,H);type(o,t);return out.toDataURL('image/jpeg',q||.95);};
 // ---------- cover: 1080x1920, everything that matters inside the 3:4 grid crop (y 240 to 1680) ----------
-window.cover=()=>{pose(T.s(7)+.5);cam.position.set(X.cu+.1,2.1,19.2);cam.lookAt(X.cu+.1,2.1,0);cam.updateMatrixWorld();R.render(scene,cam);o.globalAlpha=1;o.drawImage(R.domElement,0,0);o.drawImage(vig,0,0);o.drawImage(grains[0],0,0,W,H);const c=o;
+window.cover=()=>{pose(T.e(11,1)-.05);cam.position.set(X.op+.12,4.3,17.6);cam.lookAt(X.op+.12,1.95,0);cam.updateMatrixWorld();R.render(scene,cam);o.globalAlpha=1;o.drawImage(R.domElement,0,0);o.drawImage(vig,0,0);o.drawImage(grains[0],0,0,W,H);const c=o;
  c.save();c.font='700 25px JM';c.letterSpacing='4px';c.strokeStyle='#8A877F';c.lineWidth=2;const s='RECEIPTS · #6',w=c.measureText(s).width;c.strokeRect(LX,290,w+46,58);c.fillStyle=INK;c.fillText(s,LX+24,328);c.restore();
- line(c,'House full.',LX-3,462,128,900,INK,0,-1);line(c,'For whom?',LX-3,586,128,900,'#A5A199',0,-1);c.save();c.font='400 27px JM';c.letterSpacing='.4px';c.fillStyle='#B9B5AB';c.fillText('CUTTACK, 24 DEC 2026 · *AND OFFICIAL USE',LX,1452);c.restore();line(c,'Aap line mein. Woh box mein.',LX-3,1560,62,800,INK,0,-1);
+ line(c,'Samosa',LX-3,462,128,900,INK,0,-1);line(c,'kisne khaya?',LX-3,586,128,900,'#A5A199',0,-1);line(c,'4 in 10 match seats, kept aside.',LX-3,1560,60,800,INK,0,-1);
  return out.toDataURL('image/png');};
