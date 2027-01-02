@@ -1,0 +1,13 @@
+node_modules
+bundle.js
+stills
+*.mp4*
+*.wav
+*.log
+watch
+chk/src
+chk/bundle.js
+chk/index.html
+chk/node_modules
+sheet*.jpg
+cover.png
