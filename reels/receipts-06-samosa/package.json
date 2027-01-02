@@ -1,0 +1,15 @@
+{
+ "name": "mbt-3d-reel",
+ "private": true,
+ "scripts": {
+  "build": "esbuild src/main.js --bundle --loader:.woff=dataurl --outfile=bundle.js"
+ },
+ "dependencies": {
+  "three": "0.170.0",
+  "esbuild": "0.24.0",
+  "opentype.js": "1.3.4",
+  "@fontsource/inter": "5.1.0",
+  "@fontsource-variable/inter": "5.1.0",
+  "@fontsource/jetbrains-mono": "5.1.0"
+ }
+}
